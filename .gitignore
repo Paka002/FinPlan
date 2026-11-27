@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+backend/db.sqlite3
+backend/staticfiles/
+# Node
+node_modules/
+frontend/dist/
+.env
+# SO / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+~$*
+
+# Material da disciplina e entregas parciais originais (mantidos só localmente)
+/Aula_*.pdf
+/lab*.html
+/template_casos_de_uso.docx
+/Casos_de_uso_formatado*
+/Entrega_Diagrama_Entidade_Relacionamento*
+/Projeto Plataforma Financas.docx
+/Plataforma finanças-clone-1.sql
+/Screenshot*.png
