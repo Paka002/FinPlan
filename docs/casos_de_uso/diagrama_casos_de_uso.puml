@@ -1,0 +1,76 @@
+@startuml diagrama_casos_de_uso
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #F0FDFA
+  BorderColor #0F766E
+}
+skinparam actor {
+  BorderColor #134E4A
+}
+
+actor "Visitante" as V
+actor "Cliente" as C
+actor "Consultor\nFinanceiro" as K
+actor "Usuário\nAutenticado" as U
+
+U <|-- C
+U <|-- K
+
+rectangle "Plataforma Integrada de Finanças Pessoais e Consultoria de Investimentos" {
+  usecase "Simular poupança\n(HOM001)" as HOM001
+  usecase "Realizar cadastro\n(CAD001)" as CAD001
+  usecase "Realizar login\n(LOG001)" as LOG001
+  usecase "Recuperar senha\n(REC001)" as REC001
+
+  usecase "Editar perfil e\npreferências (PRF001)" as PRF001
+  usecase "Bloquear acesso\nindevido (ACE001)" as ACE001
+  usecase "Trocar mensagens\n(CHT001)" as CHT001
+
+  usecase "Consultar dashboard\nfinanceiro (DAS001)" as DAS001
+  usecase "Registrar transação\n(TRN001)" as TRN001
+  usecase "Consultar extrato\n(EXT001)" as EXT001
+  usecase "Gerenciar metas\n(MET001)" as MET001
+  usecase "Gerenciar investimentos\n(INV001)" as INV001
+  usecase "Solicitar consultoria\n(VIN001)" as VIN001
+  usecase "Visualizar planejamento\nrecebido (PLN002)" as PLN002
+
+  usecase "Consultar dashboard\ndo consultor (DCO001)" as DCO001
+  usecase "Responder solicitação\nde consultoria (VIN002)" as VIN002
+  usecase "Consultar painel de\nclientes (PCL001)" as PCL001
+  usecase "Analisar perfil do\ncliente (ANL001)" as ANL001
+  usecase "Criar planejamento\nfinanceiro (PLN001)" as PLN001
+  usecase "Gerar relatório de evolução\npatrimonial (REL001)" as REL001
+}
+
+V --> HOM001
+V --> CAD001
+V --> LOG001
+V --> REC001
+LOG001 <.. REC001 : <<extend>>
+
+U --> PRF001
+U --> CHT001
+U --> ACE001
+
+C --> DAS001
+C --> TRN001
+C --> EXT001
+C --> MET001
+C --> INV001
+C --> VIN001
+C --> PLN002
+DAS001 <.. PLN002 : <<extend>>
+
+K --> DCO001
+K --> VIN002
+K --> PCL001
+K --> ANL001
+K --> PLN001
+K --> REL001
+PCL001 <.. ANL001 : <<extend>>
+ANL001 <.. PLN001 : <<extend>>
+@enduml

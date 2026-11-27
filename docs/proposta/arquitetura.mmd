@@ -1,0 +1,13 @@
+flowchart LR
+    subgraph Navegador["Navegador do usuário"]
+        R["Frontend SPA<br/>React 18 + Vite<br/>React Router · Bootstrap 5 · Chart.js"]
+    end
+    subgraph Servidor["Servidor de aplicação"]
+        A["API REST /api/v1<br/>Django 5.2 + Django REST Framework<br/>Autenticação por token · Permissões por perfil"]
+        C["Regras de negócio<br/>totalizações · score · alertas"]
+        O["ORM do Django<br/>migrações"]
+    end
+    D[("Banco de dados<br/>SQLite")]
+    R -- "HTTP/JSON (fetch)<br/>Authorization: Token ..." --> A
+    A --> C --> O --> D
+    A --> O

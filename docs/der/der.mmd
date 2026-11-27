@@ -1,0 +1,115 @@
+erDiagram
+    USUARIO ||--o| CLIENTE : "é"
+    USUARIO ||--o| CONSULTOR : "é"
+    CLIENTE ||--o{ TRANSACAO : "registra"
+    CATEGORIA_TRANSACAO ||--o{ TRANSACAO : "classifica"
+    CLIENTE ||--o{ META_FINANCEIRA : "define"
+    CLIENTE ||--o{ INVESTIMENTO : "possui"
+    TIPO_INVESTIMENTO ||--o{ INVESTIMENTO : "classifica"
+    INVESTIMENTO ||--o{ HISTORICO_INVESTIMENTO : "registra"
+    CLIENTE ||--o{ VINCULO_CONSULTORIA : "contrata"
+    CONSULTOR ||--o{ VINCULO_CONSULTORIA : "atende"
+    VINCULO_CONSULTORIA ||--o{ MENSAGEM : "contém"
+    USUARIO ||--o{ MENSAGEM : "envia"
+    VINCULO_CONSULTORIA ||--o{ PLANEJAMENTO : "possui"
+    PLANEJAMENTO ||--|{ LIMITE_ORCAMENTARIO : "define"
+    CATEGORIA_TRANSACAO ||--o{ LIMITE_ORCAMENTARIO : "limita"
+    USUARIO {
+        bigint id_usuario PK
+        varchar_150 nome_completo
+        varchar_255 email
+        char_11 cpf  "opcional"
+        varchar_128 senha_hash
+        varchar_20 telefone  "opcional"
+        varchar_500 foto_perfil_url  "opcional"
+        varchar_20 status_cadastro
+        datetime criado_em
+    }
+    CLIENTE {
+        bigint id_usuario PK, FK
+    }
+    CONSULTOR {
+        bigint id_usuario PK, FK
+        varchar_30 registro_profissional
+        char_14 cnpj  "opcional"
+        varchar_120 especialidade  "opcional"
+        varchar_500 biografia  "opcional"
+        decimal_10_2 valor_mensal
+    }
+    CATEGORIA_TRANSACAO {
+        smallint id_categoria PK
+        varchar_60 nome
+        varchar_10 tipo
+        bool ativa
+    }
+    TIPO_INVESTIMENTO {
+        smallint id_tipo PK
+        varchar_60 nome
+        bool ativo
+    }
+    TRANSACAO {
+        bigint id_transacao PK
+        bigint id_cliente FK
+        smallint id_categoria FK
+        varchar_255 descricao
+        decimal_14_2 valor
+        date data_transacao
+        datetime criado_em
+    }
+    META_FINANCEIRA {
+        bigint id_meta PK
+        bigint id_cliente FK
+        varchar_100 nome
+        decimal_14_2 valor_alvo
+        decimal_14_2 valor_acumulado
+        date data_limite
+        varchar_20 status
+        datetime criado_em
+    }
+    INVESTIMENTO {
+        bigint id_investimento PK
+        bigint id_cliente FK
+        smallint id_tipo FK
+        varchar_100 nome_ativo
+        decimal_14_2 valor_aplicado
+        date data_aplicacao
+        varchar_20 status
+    }
+    HISTORICO_INVESTIMENTO {
+        bigint id_historico PK
+        bigint id_investimento FK
+        date data_referencia
+        decimal_14_2 valor_mercado
+    }
+    VINCULO_CONSULTORIA {
+        bigint id_vinculo PK
+        bigint id_cliente FK
+        bigint id_consultor FK
+        varchar_20 status
+        decimal_10_2 valor_mensal
+        datetime solicitado_em
+        datetime iniciado_em  "opcional"
+        datetime encerrado_em  "opcional"
+    }
+    MENSAGEM {
+        bigint id_mensagem PK
+        bigint id_vinculo FK
+        bigint id_remetente FK
+        varchar_1000 conteudo
+        datetime enviada_em
+        datetime lida_em  "opcional"
+    }
+    PLANEJAMENTO {
+        bigint id_planejamento PK
+        bigint id_vinculo FK
+        integer numero_versao
+        varchar_500 observacoes  "opcional"
+        varchar_20 status
+        datetime criado_em
+    }
+    LIMITE_ORCAMENTARIO {
+        bigint id_limite PK
+        bigint id_planejamento FK
+        smallint id_categoria FK
+        decimal_14_2 valor_limite_mensal
+    }
