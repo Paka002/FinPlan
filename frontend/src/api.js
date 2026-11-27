@@ -47,9 +47,17 @@ export async function api(caminho, { method = 'GET', body, params } = {}) {
 
   let resp
   try {
-    resp = await fetch(url, { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined })
-  } catch {
-    throw new ApiError(0, { detail: 'Não foi possível conectar ao servidor. Verifique se a API está em execução.' })
+    // Timeout de 90 s: no plano gratuito do Render a API pode levar ~1 min para "acordar".
+    resp = await fetch(url, {
+      method, headers,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+      signal: AbortSignal.timeout(90000),
+    })
+  } catch (e) {
+    const detail = e?.name === 'TimeoutError'
+      ? 'O servidor demorou demais para responder. Tente novamente em instantes.'
+      : 'Não foi possível conectar ao servidor. Verifique se a API está em execução.'
+    throw new ApiError(0, { detail })
   }
   if (resp.status === 204) return null
   const data = await resp.json().catch(() => null)
