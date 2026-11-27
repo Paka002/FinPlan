@@ -84,16 +84,3 @@ Base: `/api/v1/`. Exceto cadastro, login e recuperação de senha, todas as rota
 A lista completa de rotas está em [`backend/config/api_urls.py`](backend/config/api_urls.py) e na Proposta (seção 7).
 A interface navegável do DRF pode ser usada após fazer login no `/admin/`.
 
-## Requisitos da disciplina
-
-- **Dois perfis com autenticação e cadastro:** Cliente e Consultor Financeiro.
-- **1:n:** Cliente → Transações/Metas/Investimentos; Investimento → Histórico; Vínculo → Mensagens/Planejamentos.
-- **n:n:** Cliente × Consultor (`vinculo_consultoria`); Planejamento × Categoria (`limite_orcamentario`).
-- **Entidade multidimensional + totalizações:** `transacao` (cliente × categoria × mês), exibida na tabela
-  categoria × mês (Extrato → "Resumo por categoria × mês", Análise de Perfil e Relatórios).
-- **API + framework JS:** Django REST Framework consumido pelo React.
-
-## Deploy no Render
-
-O arquivo `render.yaml` cria os dois serviços (API e site estático). Passo a passo em
-[INSTRUCOES_GRUPO.md](INSTRUCOES_GRUPO.md#deploy-no-render).
