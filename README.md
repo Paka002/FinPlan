@@ -27,7 +27,6 @@ docs/
   casos_de_uso/     diagrama UML (PlantUML) dos casos de uso
   telas/            capturas de tela do sistema (usadas como protótipos)
   fontes/           scripts que geram os .docx da pasta entrega
-INSTRUCOES_GRUPO.md     pendências, deploy e roteiro da apresentação
 ```
 
 ## Como executar localmente
